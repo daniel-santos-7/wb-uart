@@ -44,13 +44,13 @@ The peripheral occupies a 2-bit address space (4 registers):
 ## Project Structure
 
 - `rtl/`: Synthesizable VHDL source files.
-  - `uart_wbsl.vhdl`: Wishbone Slave wrapper.
-  - `uart.vhdl`: Top-level core logic (Datapath).
-  - `uart_csrs.vhdl`: Control and Status Registers (Bus Interface).
-  - `uart_tx.vhdl` / `uart_rx.vhdl`: Serializer and deserializer logic.
-  - `rx_sync.vhdl`: Multi-stage synchronizer for the asynchronous RX input.
-  - `fifo.vhdl`: Generic circular buffer implementation.
-  - `uart_pkg.vhdl`: Constant and utility declarations.
+  - `uart_wbsl.vhd`: Wishbone Slave wrapper.
+  - `uart.vhd`: Top-level core logic (Datapath).
+  - `uart_csrs.vhd`: Control and Status Registers (Bus Interface).
+  - `uart_tx.vhd` / `uart_rx.vhd`: Serializer and deserializer logic.
+  - `rx_sync.vhd`: Multi-stage synchronizer for the asynchronous RX input.
+  - `fifo.vhd`: Generic circular buffer implementation.
+  - `uart_pkg.vhd`: Constant and utility declarations.
 - `tbs/`: Testbenches and simulation models.
 - `syn/`: Directory for generated synthesis artifacts (e.g., Verilog).
 - `work/`: GHDL intermediate build artifacts.
