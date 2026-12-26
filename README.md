@@ -19,6 +19,49 @@ A simple and robust, synthesizable UART (Universal Asynchronous Receiver-Transmi
 - **Timing-Optimized Design:** Registered FSM control signals decouple state decoding from the datapath.
 - **Clean Architecture:** Fully synchronous reset design with no vendor-specific primitives or attributes, portable to FPGA and ASIC flows.
 
+## Top-Level Interface
+
+```mermaid
+---
+config:
+  layout: dagre
+  theme: neutral
+  look: classic
+  flowchart:
+    nodeSpacing: 1
+    rankSpacing: 40
+    padding: 1
+---
+flowchart LR
+    subgraph top["wb_uart"]
+        clk_i["clk_i"] ~~~ nc1[" "]
+        rst_i["rst_i"] ~~~ nc2[" "]
+        cyc_i["cyc_i"] ~~~ nc3[" "]
+        stb_i["stb_i"] ~~~ ack_o["ack_o"]
+        we_i["we_i"] ~~~ stall_o["stall_o"]
+        adr_i["adr_i[1:0]"] ~~~ nc4[" "]
+        sel_i["sel_i[3:0]"] ~~~ nc5[" "]
+        dat_i["dat_i[31:0]"] ~~~ dat_o["dat_o[31:0]"]
+        rx_i["rx_i"] ~~~ tx_o["tx_o"]
+    end
+
+    clk_i_ext[" "] --> clk_i
+    rst_i_ext[" "] --> rst_i
+    cyc_i_ext[" "] --> cyc_i
+    stb_i_ext[" "] --> stb_i
+    ack_o --> ack_o_ext[" "]
+    we_i_ext[" "] --> we_i
+    stall_o --> stall_o_ext[" "]
+    adr_i_ext[" "] --> adr_i
+    sel_i_ext[" "] --> sel_i
+    dat_i_ext[" "] --> dat_i
+    dat_o --> dat_o_ext[" "]
+    rx_i_ext[" "] --> rx_i
+    tx_o --> tx_o_ext[" "]
+
+    classDef default fill:none,stroke:none
+```
+
 ## Register Map
 
 The peripheral occupies a 2-bit address space (4 registers):
