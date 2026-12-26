@@ -11,7 +11,7 @@ This project implements a simple and robust, synthesizable UART (Universal Async
 ## Project Structure
 - `rtl/`: Core synthesizable logic.
   - `uart_pkg.vhd`: Constant and utility declarations.
-  - `rx_sync.vhd`: Multi-stage synchronizer for the asynchronous RX input.
+  - `uart_sync.vhd`: Multi-stage synchronizer for the asynchronous RX input.
   - `uart_fifo.vhd`: Synchronous FIFO implementation (optimized for BRAM).
   - `uart_tx.vhd` / `uart_rx.vhd`: Serializer and deserializer logic.
   - `uart_csrs.vhd`: Control and Status Registers (CSRs).

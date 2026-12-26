@@ -61,7 +61,7 @@ architecture rtl of uart is
 
 begin
 
-    rx_sync_inst: entity work.rx_sync generic map (
+    rx_sync_inst: entity work.uart_sync generic map (
         STAGES  => 2,
         RST_VAL => '1' -- Line idle level: no false start bit after reset
     ) port map (
