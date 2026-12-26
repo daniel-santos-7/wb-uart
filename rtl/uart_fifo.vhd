@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------
 -- Wishbone UART
 -- developed by: Daniel Santos
--- module: fifo
+-- module: uart_fifo
 -- description: generic circular buffer (optimized for synthesis)
 -- license: MIT
 ----------------------------------------------------------------------
@@ -11,7 +11,7 @@ use IEEE.std_logic_1164.all;
 use IEEE.numeric_std.all;
 use work.uart_pkg.all;
 
-entity fifo is
+entity uart_fifo is
     generic (
         FIFO_DEPTH : positive := 8;
         DATA_WIDTH : positive := 8
@@ -28,9 +28,9 @@ entity fifo is
         ready_o : out std_logic; -- Not full
         data_o  : out std_logic_vector(DATA_WIDTH-1 downto 0) -- Head, combinational
     );
-end entity fifo;
+end entity uart_fifo;
 
-architecture rtl of fifo is
+architecture rtl of uart_fifo is
 
     constant ADDR_WIDTH : natural := clog2(FIFO_DEPTH);
 

@@ -71,7 +71,7 @@ begin
         rx_o  => rx_sync_inst_rx
     );
 
-    rx_fifo_inst: entity work.fifo generic map (
+    rx_fifo_inst: entity work.uart_fifo generic map (
         FIFO_DEPTH => FIFO_DEPTH,
         DATA_WIDTH => DATA_WIDTH
     ) port map (
@@ -99,7 +99,7 @@ begin
         data_o     => receiver_inst_data
     );
 
-    tx_fifo_inst: entity work.fifo generic map (
+    tx_fifo_inst: entity work.uart_fifo generic map (
         FIFO_DEPTH => FIFO_DEPTH,
         DATA_WIDTH => DATA_WIDTH
     ) port map (

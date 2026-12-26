@@ -12,7 +12,7 @@ This project implements a simple and robust, synthesizable UART (Universal Async
 - `rtl/`: Core synthesizable logic.
   - `uart_pkg.vhd`: Constant and utility declarations.
   - `rx_sync.vhd`: Multi-stage synchronizer for the asynchronous RX input.
-  - `fifo.vhd`: Synchronous FIFO implementation (optimized for BRAM).
+  - `uart_fifo.vhd`: Synchronous FIFO implementation (optimized for BRAM).
   - `uart_tx.vhd` / `uart_rx.vhd`: Serializer and deserializer logic.
   - `uart_csrs.vhd`: Control and Status Registers (CSRs).
   - `uart.vhd`: Main UART logic integration (Datapath).
@@ -54,7 +54,7 @@ make clean
 - **Reset:** Fully synchronous reset (`rst_i`) is used throughout the design.
 - **Generics:** Use `FIFO_DEPTH` and `DATA_WIDTH` to configure the core at instantiation.
 - **Packages:** Shared constants and `clog2` live in `rtl/uart_pkg.vhd`. Use `work.uart_pkg.all` in all entities. Instantiate submodules directly with `entity work.<name>` (no component declarations).
-- **Hierarchy:** `wb_uart` (Top) -> (`uart_csrs` & `uart`) -> (`uart_tx`, `uart_rx`, `fifo`).
+- **Hierarchy:** `wb_uart` (Top) -> (`uart_csrs` & `uart`) -> (`uart_tx`, `uart_rx`, `uart_fifo`).
 
 ### Testing Practices
 - Testbenches are located in `tbs/`.

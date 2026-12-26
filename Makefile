@@ -11,7 +11,7 @@ SYNDIR   = syn
 RTL_SRC = \
 	./rtl/uart_pkg.vhd \
 	./rtl/rx_sync.vhd \
-	./rtl/fifo.vhd \
+	./rtl/uart_fifo.vhd \
 	./rtl/uart_tx.vhd \
 	./rtl/uart_rx.vhd \
 	./rtl/uart_csrs.vhd \

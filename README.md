@@ -49,7 +49,7 @@ The peripheral occupies a 2-bit address space (4 registers):
   - `uart_csrs.vhd`: Control and Status Registers (Bus Interface).
   - `uart_tx.vhd` / `uart_rx.vhd`: Serializer and deserializer logic.
   - `rx_sync.vhd`: Multi-stage synchronizer for the asynchronous RX input.
-  - `fifo.vhd`: Generic circular buffer implementation.
+  - `uart_fifo.vhd`: Generic circular buffer implementation.
   - `uart_pkg.vhd`: Constant and utility declarations.
 - `tbs/`: Testbenches and simulation models.
 - `syn/`: Directory for generated synthesis artifacts (e.g., Verilog).
