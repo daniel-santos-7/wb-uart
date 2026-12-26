@@ -16,14 +16,14 @@ RTL_SRC = \
 	./rtl/uart_rx.vhd \
 	./rtl/uart_csrs.vhd \
 	./rtl/uart.vhd \
-	./rtl/uart_wbsl.vhd
+	./rtl/wb_uart.vhd
 
 TBS_SRC = \
 	./tbs/uart_tb_pkg.vhd \
 	./tbs/uart_tb.vhd
 
 TOP_TB    = uart_tb
-TOP_SYNTH = uart_wbsl
+TOP_SYNTH = wb_uart
 
 # Testbench data width, e.g. make simulation DATA_WIDTH=7
 DATA_WIDTH ?= 8

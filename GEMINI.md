@@ -16,7 +16,7 @@ This project implements a simple and robust, synthesizable UART (Universal Async
   - `uart_tx.vhd` / `uart_rx.vhd`: Serializer and deserializer logic.
   - `uart_csrs.vhd`: Control and Status Registers (CSRs).
   - `uart.vhd`: Main UART logic integration (Datapath).
-  - `uart_wbsl.vhd`: Wishbone B4 Slave wrapper (Top Level).
+  - `wb_uart.vhd`: Wishbone B4 Slave wrapper (Top Level).
 - `tbs/`: Testbenches and simulation models.
   - `uart_tb_pkg.vhd`: Simulation helper procedures (Wishbone/UART bus models).
   - `uart_tb.vhd`: Main system-level testbench.
@@ -54,7 +54,7 @@ make clean
 - **Reset:** Fully synchronous reset (`rst_i`) is used throughout the design.
 - **Generics:** Use `FIFO_DEPTH` and `DATA_WIDTH` to configure the core at instantiation.
 - **Packages:** Shared constants and `clog2` live in `rtl/uart_pkg.vhd`. Use `work.uart_pkg.all` in all entities. Instantiate submodules directly with `entity work.<name>` (no component declarations).
-- **Hierarchy:** `uart_wbsl` (Top) -> (`uart_csrs` & `uart`) -> (`uart_tx`, `uart_rx`, `fifo`).
+- **Hierarchy:** `wb_uart` (Top) -> (`uart_csrs` & `uart`) -> (`uart_tx`, `uart_rx`, `fifo`).
 
 ### Testing Practices
 - Testbenches are located in `tbs/`.

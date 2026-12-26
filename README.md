@@ -44,7 +44,7 @@ The peripheral occupies a 2-bit address space (4 registers):
 ## Project Structure
 
 - `rtl/`: Synthesizable VHDL source files.
-  - `uart_wbsl.vhd`: Wishbone Slave wrapper.
+  - `wb_uart.vhd`: Wishbone Slave wrapper.
   - `uart.vhd`: Top-level core logic (Datapath).
   - `uart_csrs.vhd`: Control and Status Registers (Bus Interface).
   - `uart_tx.vhd` / `uart_rx.vhd`: Serializer and deserializer logic.
@@ -79,7 +79,7 @@ To generate a synthesizable Verilog version of the IP core:
 ```bash
 make synthesis
 ```
-The output will be located at `syn/uart_wbsl.v`.
+The output will be located at `syn/wb_uart.v`.
 
 ### Cleaning Build Artifacts
 
