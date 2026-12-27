@@ -105,7 +105,9 @@ begin
     rd_mux_proc: process(clk_i)
     begin
         if rising_edge(clk_i) then
-            if rd_en = '1' then
+            if rst_i = '1' then
+                dat_reg <= (others => '0');
+            elsif rd_en = '1' then
                 case adr_i is
                     when ADDR_STAT =>
                         dat_reg(5 downto 0)  <= status;
