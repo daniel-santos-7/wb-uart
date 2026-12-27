@@ -50,6 +50,8 @@ Each request is acknowledged on the next cycle, and `stall_o` is never asserted.
 | 1   | TX_BUSY  | Transmitter is active |
 | 0   | RX_BUSY  | Receiver is active |
 
+The busy flags follow the activity on the serial line, not the FIFOs. A byte moving between a FIFO and the line can leave both `VALID` and `BUSY` low for one cycle: before the start bit in TX, and after the stop bit in RX. Use `TX_READY` to decide when to write new data, and `RX_VALID` to decide when to read.
+
 ### BRDV
 
 The bit period is BRDV clock cycles: `BRDV = clock frequency / baud rate`.
