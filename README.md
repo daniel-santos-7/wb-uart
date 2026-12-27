@@ -1,92 +1,95 @@
-# WB-UART: Simple & Robust UART IP Core
+# WB-UART
 
-A simple and robust, synthesizable UART (Universal Asynchronous Receiver-Transmitter) IP core written in VHDL-93, featuring a Wishbone B4 pipelined slave interface.
+A simple, synthesizable UART IP core in VHDL-93 with a Wishbone B4 pipelined slave interface.
 
-## Key Features
+<p align="center">
+  <img src="docs/wb-uart.svg" alt="wb_uart ports: inputs on the left, outputs on the right" width="420">
+</p>
 
-- **Standard Interface:** Wishbone B4 pipelined slave. Accepts one request per cycle (`STALL_O` is never asserted) and acknowledges it on the next cycle. Classic-cycle masters that hold `STB_I` until `ACK_O` are **not** supported: each access would be executed twice.
-- **Fully Parameterizable:**
-  - `FIFO_DEPTH`: Configurable buffer size (default: 8).
-  - `DATA_WIDTH`: Configurable word size (default: 8), up to the 32-bit Wishbone data bus.
-- **Minimal Footprint:** Optimized for low resource usage while maintaining high reliability.
-- **Configurable Baud Rate:** 16-bit divider register for precise timing across various clock frequencies. Writing `0` (the reset value) turns the receiver and transmitter off; a frame in progress completes first, and TX data stays queued in the FIFO. The bit period is BRDV clock cycles. The transmitter works with any non-zero value; the receiver needs BRDV >= 2 to find the middle of each bit, and BRDV >= 16 is recommended so that line phase and baud mismatch stay a small fraction of the bit.
-- **Deep Buffering:** Integrated synchronous FIFOs for both Transmit (TX) and Receive (RX) paths.
-- **Status Monitoring:** Real-time monitoring of FIFO states (full/empty) and UART busy flags via a dedicated status register.
-- **Robust Receiver:** 
-  - Two-stage synchronization for the `rx_i` input to prevent metastability (`rx_sync`).
-  - Mid-bit sampling for start-bit validation and noise immunity.
-  - Automatic discard of frames with stop-bit errors.
-- **Timing-Optimized Design:** Registered FSM control signals decouple state decoding from the datapath.
-- **Clean Architecture:** Fully synchronous reset design with no vendor-specific primitives or attributes, portable to FPGA and ASIC flows.
+## Features
 
-## Register Map
+- Wishbone B4 pipelined slave, one request per cycle
+- TX and RX FIFOs with configurable depth
+- Configurable word size, up to 32 bits
+- 16-bit baud rate divider
+- Status register with FIFO and busy flags
+- RX input synchronizer, mid-bit sampling and discard of frames with stop-bit errors
+- Synchronous reset and no vendor-specific primitives or attributes, portable to FPGA and ASIC
 
-The peripheral occupies a 2-bit address space (4 registers):
+## Parameters
 
-| Offset | Name | Access | Description |
-|:------:|:----:|:------:|:-----------|
-| `00`   | STAT | R      | Status Register (see below) |
-| `01`   | CTRL | R      | Reserved. Reads as `0x3`; writes are ignored |
-| `10`   | BRDV | R/W    | Baud Rate Divider (16-bit), applied at the start of the next frame. `0` (reset value) turns RX and TX off. Byte writes update only the lanes selected by `sel_i` |
-| `11`   | TXRX | R/W    | Data: Write for TX / Read for RX (Width: `DATA_WIDTH`). A write is queued only when `sel_i` selects every byte lane covered by `DATA_WIDTH` |
+| Generic      | Default | Description |
+|:-------------|:-------:|:------------|
+| `FIFO_DEPTH` | 8       | Depth of the TX and RX FIFOs |
+| `DATA_WIDTH` | 8       | Word size in bits (up to 32) |
 
-### Status Register (STAT) Bits
+## Bus Interface
 
-| Bits  | Name       | Description |
-|:-----:|:-----------|:------------|
-| [5]   | TX_READY   | TX FIFO is not full (ready to receive data) |
-| [4]   | RX_READY   | RX FIFO is not full (ready to receive from line) |
-| [3]   | TX_VALID   | TX FIFO has data (valid for transmitter) |
-| [2]   | RX_VALID   | RX FIFO has data (valid for Wishbone read) |
-| [1]   | TX_BUSY    | UART Transmitter is active |
-| [0]   | RX_BUSY    | UART Receiver is active |
+Each request is acknowledged on the next cycle, and `stall_o` is never asserted.
 
-## Project Structure
+> [!IMPORTANT]
+> Classic-cycle masters that hold `stb_i` until `ack_o` are **not** supported: each access would be executed twice.
 
-- `rtl/`: Synthesizable VHDL source files.
-  - `uart_wbsl.vhdl`: Wishbone Slave wrapper.
-  - `uart.vhdl`: Top-level core logic (Datapath).
-  - `uart_csrs.vhdl`: Control and Status Registers (Bus Interface).
-  - `uart_tx.vhdl` / `uart_rx.vhdl`: Serializer and deserializer logic.
-  - `rx_sync.vhdl`: Multi-stage synchronizer for the asynchronous RX input.
-  - `fifo.vhdl`: Generic circular buffer implementation.
-  - `uart_pkg.vhdl`: Constant and utility declarations.
-- `tbs/`: Testbenches and simulation models.
-- `syn/`: Directory for generated synthesis artifacts (e.g., Verilog).
-- `work/`: GHDL intermediate build artifacts.
+## Registers
+
+| Address | Name | Access | Description |
+|:-------:|:----:|:------:|:------------|
+| `00`    | STAT | R      | Status flags |
+| `01`    | CTRL | R      | Reserved. Reads as `0x3`; writes are ignored |
+| `10`    | BRDV | R/W    | Baud rate divider (16-bit) |
+| `11`    | TXRX | R/W    | Write: data to transmit. Read: received data |
+
+### STAT
+
+| Bit | Name     | Description |
+|:---:|:---------|:------------|
+| 5   | TX_READY | TX FIFO is not full |
+| 4   | RX_READY | RX FIFO is not full |
+| 3   | TX_VALID | TX FIFO has data |
+| 2   | RX_VALID | RX FIFO has data to read |
+| 1   | TX_BUSY  | Transmitter is active |
+| 0   | RX_BUSY  | Receiver is active |
+
+### BRDV
+
+The bit period is BRDV clock cycles: `BRDV = clock frequency / baud rate`.
+
+- `0` (reset value) turns the transmitter and receiver off. A frame in progress completes first, and TX data stays queued in the FIFO.
+- The transmitter works with any non-zero value. The receiver needs at least 2, and 16 or more is recommended to tolerate line phase and baud mismatch.
+- A new value is applied at the start of the next frame.
+- Byte writes update only the lanes selected by `sel_i`.
+
+### TXRX
+
+The data is `DATA_WIDTH` bits wide. A write is queued only when `sel_i` selects every byte lane covered by `DATA_WIDTH`.
 
 ## Usage
 
-### Prerequisites
+Requires [GHDL](https://github.com/ghdl/ghdl) and `make`.
 
-- [GHDL](https://github.com/ghdl/ghdl) for simulation and synthesis.
-- `make` for automation.
-
-### Running Simulation
-
-To compile the design and run the standard testbench:
 ```bash
-make simulation
-```
-The testbench uses 8-bit data by default. To run it with another `DATA_WIDTH`:
-```bash
-make simulation DATA_WIDTH=7
+make simulation                # run the testbench with 8-bit data
+make simulation DATA_WIDTH=7   # run it with another word size
+make synthesis                 # generate Verilog in syn/wb_uart.v
+make clean                     # remove build artifacts
 ```
 
-### Synthesis (VHDL to Verilog)
+## Project Structure
 
-To generate a synthesizable Verilog version of the IP core:
-```bash
-make synthesis
-```
-The output will be located at `syn/uart_wbsl.v`.
-
-### Cleaning Build Artifacts
-
-```bash
-make clean
+```text
+rtl/
+  wb_uart.vhd     Top level
+  uart_csrs.vhd   Wishbone interface and registers
+  uart.vhd        Datapath
+  uart_tx.vhd     Transmitter
+  uart_rx.vhd     Receiver
+  uart_fifo.vhd   FIFO
+  uart_sync.vhd   RX input synchronizer
+  uart_pkg.vhd    Constants and utilities
+tbs/              Testbench
+docs/             Documentation images
 ```
 
 ## License
 
-This project is released under the MIT License.
+MIT

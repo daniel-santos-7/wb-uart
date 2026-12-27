@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------
 -- Wishbone UART
 -- developed by: Daniel Santos
--- module: uart_wbsl
+-- module: wb_uart
 -- description: Wishbone B4 Slave wrapper
 -- license: MIT
 ----------------------------------------------------------------------
@@ -10,7 +10,7 @@ library IEEE;
 use IEEE.std_logic_1164.all;
 use work.uart_pkg.all;
 
-entity uart_wbsl is
+entity wb_uart is
     generic (
         FIFO_DEPTH : positive := 8;
         DATA_WIDTH : positive := 8
@@ -33,9 +33,9 @@ entity uart_wbsl is
         rx_i : in  std_logic;
         tx_o : out std_logic
     );
-end entity uart_wbsl;
+end entity wb_uart;
 
-architecture rtl of uart_wbsl is
+architecture rtl of wb_uart is
 
     signal csrs_inst_baud_div : std_logic_vector(UART_BAUD_WIDTH-1 downto 0);
     signal csrs_inst_en       : std_logic;

@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------
 -- Wishbone UART
 -- developed by: Daniel Santos
--- module: rx_sync
+-- module: uart_sync
 -- description: multi-stage synchronizer for the asynchronous RX line
 -- license: MIT
 ----------------------------------------------------------------------
@@ -9,7 +9,7 @@
 library IEEE;
 use IEEE.std_logic_1164.all;
 
-entity rx_sync is
+entity uart_sync is
     generic (
         STAGES  : positive  := 2;
         RST_VAL : std_logic := '1' -- RX line idle level
@@ -20,16 +20,16 @@ entity rx_sync is
         rx_i  : in  std_logic; -- Asynchronous
         rx_o  : out std_logic  -- STAGES cycles of latency
     );
-end entity rx_sync;
+end entity uart_sync;
 
-architecture rtl of rx_sync is
+architecture rtl of uart_sync is
 
     signal sync_reg : std_logic_vector(STAGES-1 downto 0);
 
 begin
 
     assert STAGES >= 2
-        report "rx_sync: STAGES must be at least 2" severity failure;
+        report "uart_sync: STAGES must be at least 2" severity failure;
 
     sync_proc: process(clk_i)
     begin

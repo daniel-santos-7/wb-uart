@@ -57,7 +57,7 @@ begin
 
     ----------------------- Unit Under Test ----------------------------
 
-    uut_inst: entity work.uart_wbsl generic map (
+    uut_inst: entity work.wb_uart generic map (
         DATA_WIDTH => DATA_WIDTH
     ) port map (
         clk_i   => clk_i,

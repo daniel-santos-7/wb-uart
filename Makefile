@@ -9,21 +9,21 @@ SYNDIR   = syn
 
 # RTL files in dependency order
 RTL_SRC = \
-	./rtl/uart_pkg.vhdl \
-	./rtl/rx_sync.vhdl \
-	./rtl/fifo.vhdl \
-	./rtl/uart_tx.vhdl \
-	./rtl/uart_rx.vhdl \
-	./rtl/uart_csrs.vhdl \
-	./rtl/uart.vhdl \
-	./rtl/uart_wbsl.vhdl
+	./rtl/uart_pkg.vhd \
+	./rtl/uart_sync.vhd \
+	./rtl/uart_fifo.vhd \
+	./rtl/uart_tx.vhd \
+	./rtl/uart_rx.vhd \
+	./rtl/uart_csrs.vhd \
+	./rtl/uart.vhd \
+	./rtl/wb_uart.vhd
 
 TBS_SRC = \
-	./tbs/uart_tb_pkg.vhdl \
-	./tbs/uart_tb.vhdl
+	./tbs/uart_tb_pkg.vhd \
+	./tbs/uart_tb.vhd
 
 TOP_TB    = uart_tb
-TOP_SYNTH = uart_wbsl
+TOP_SYNTH = wb_uart
 
 # Testbench data width, e.g. make simulation DATA_WIDTH=7
 DATA_WIDTH ?= 8
