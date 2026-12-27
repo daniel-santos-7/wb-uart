@@ -94,4 +94,4 @@ docs/             Documentation images
 
 ## License
 
-MIT
+[MIT](LICENSE)
