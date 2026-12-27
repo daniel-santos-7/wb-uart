@@ -105,7 +105,9 @@ begin
     rd_mux_proc: process(clk_i)
     begin
         if rising_edge(clk_i) then
-            if rd_en = '1' then
+            if rst_i = '1' then
+                dat_reg <= (others => '0');
+            elsif rd_en = '1' then
                 case adr_i is
                     when ADDR_STAT =>
                         dat_reg(5 downto 0)  <= status;
@@ -113,7 +115,8 @@ begin
                     when ADDR_CTRL =>
                         dat_reg <= (1 downto 0 => '1', others => '0');
                     when ADDR_BRDV =>
-                        dat_reg <= (31 downto UART_BAUD_WIDTH => '0') & baud_div_reg;
+                        dat_reg(UART_BAUD_WIDTH-1 downto 0) <= baud_div_reg;
+                        dat_reg(31 downto UART_BAUD_WIDTH)  <= (others => '0');
                     when ADDR_TXRX =>
                         dat_reg(DATA_WIDTH-1 downto 0) <= rx_data_i;
                         dat_reg(31 downto DATA_WIDTH)  <= (others => '0');
