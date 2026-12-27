@@ -1,5 +1,9 @@
 # WB-UART: Simple & Robust UART IP Core
 
+<p align="center">
+  <img src="docs/wb-uart.svg" alt="wb_uart ports: inputs on the left, outputs on the right">
+</p>
+
 A simple and robust, synthesizable UART (Universal Asynchronous Receiver-Transmitter) IP core written in VHDL-93, featuring a Wishbone B4 pipelined slave interface.
 
 ## Key Features
@@ -18,10 +22,6 @@ A simple and robust, synthesizable UART (Universal Asynchronous Receiver-Transmi
   - Automatic discard of frames with stop-bit errors.
 - **Timing-Optimized Design:** Registered FSM control signals decouple state decoding from the datapath.
 - **Clean Architecture:** Fully synchronous reset design with no vendor-specific primitives or attributes, portable to FPGA and ASIC flows.
-
-## Top-Level Interface
-
-![wb_uart ports: inputs on the left, outputs on the right](docs/wb-uart.svg)
 
 ## Register Map
 
