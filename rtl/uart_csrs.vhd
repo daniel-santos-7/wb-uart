@@ -115,7 +115,8 @@ begin
                     when ADDR_CTRL =>
                         dat_reg <= (1 downto 0 => '1', others => '0');
                     when ADDR_BRDV =>
-                        dat_reg <= (31 downto UART_BAUD_WIDTH => '0') & baud_div_reg;
+                        dat_reg(UART_BAUD_WIDTH-1 downto 0) <= baud_div_reg;
+                        dat_reg(31 downto UART_BAUD_WIDTH)  <= (others => '0');
                     when ADDR_TXRX =>
                         dat_reg(DATA_WIDTH-1 downto 0) <= rx_data_i;
                         dat_reg(31 downto DATA_WIDTH)  <= (others => '0');
